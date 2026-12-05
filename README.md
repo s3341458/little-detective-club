@@ -1,10 +1,12 @@
-# 星光侦探社
+# Starlight Detectives · 星光侦探社
 
-一款给八岁孩子玩的中文网页推理游戏。第一案《消失的月亮徽章》约需 10 分钟。点开现场线索，翻看三位小志愿者的证词，然后用两条证据提交推理。
+An illustrated mystery for eight-year-olds. The first case, *The Missing Moon Badge*, takes about 10 minutes. Explore the museum, hear three witnesses and use two clues to explain your answer.
 
-[开始试玩](https://s3341458.github.io/little-detective-club/)
+[Play in English](https://detective.theyucheng.com/) · [中文版](https://detective.theyucheng.com/?lang=zh)
 
-玩法取材自儿童推理书常见的现场图、证词和分步提示。想了解参考系列，可浏览[《真相只有一个》丛书出版方介绍](https://www.bkydw.cn/home/book_detail/?id=2575)。本案的故事、角色和画面为原创。
+英文为默认版本，标题栏可以切换到简体中文。两个版本都可以朗读案情、线索、证词、提示和结案说明。朗读音频包含在网站内，使用 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) 生成。
+
+玩法借鉴儿童推理书中的现场图、证词和分步提示。故事、角色和画面均为原创。 [《真相只有一个》丛书介绍](https://www.bkydw.cn/home/book_detail/?id=2575)
 
 ## 本地运行
 
@@ -19,7 +21,7 @@ node --test test/*.test.mjs
 
 ## 发布
 
-GitHub Actions 在 PR 上运行测试，并在 `main` 推送通过测试后自动发布到 GitHub Pages。首次发布使用 `v1.0.0` 标签。
+GitHub Actions 在 PR 上运行测试。Vercel 连接到本仓库，`main` 更新时构建并发布正式网站。GitHub Pages 也会从已通过测试的 `main` 或双语版发布标签 `v1.1.0` 构建。
 
 <details>
 <summary>ImageGen 插画提示词</summary>

@@ -1,84 +1,91 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153a37">
-  <meta name="description" content="观察博物馆，翻看证词，用证据解开一宗原创儿童推理案件。">
-  <title>消失的月亮徽章 · 星光侦探社</title>
+  <meta name="description" content="Explore a museum, hear the witnesses and solve an illustrated mystery in English or Mandarin.">
+  <title>The Missing Moon Badge · Starlight Detectives</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到案件</a>
+  <a class="skip-link" href="#main" data-copy="skip"></a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">✦</span> 星光侦探社</a>
-      <nav aria-label="探案步骤">
-        <a href="#scene">调查现场</a>
-        <a href="#witnesses">翻看证词</a>
-        <a href="#report">提交推理</a>
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">✦</span><span data-copy="brand"></span></a>
+      <nav class="case-nav" data-label="steps">
+        <a href="#scene" data-copy="sceneHeading"></a>
+        <a href="#witnesses" data-copy="witnessHeading"></a>
+        <a href="#report" data-copy="reportHeading"></a>
       </nav>
-      <a class="progress" href="#scene">
-        <span class="progress-icon" aria-hidden="true">✓</span>
-        <span><span id="read-count">0</span> / 6 已查看</span>
-      </a>
+      <div class="topbar-tools">
+        <nav class="language-nav" data-label="language">
+          <a href="./" lang="en" hreflang="en">English</a>
+          <a href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+        </nav>
+        <a class="progress" href="#scene">
+          <span class="progress-icon" aria-hidden="true">✓</span>
+          <span><span id="read-count">0</span> / 6 <span class="progress-word" data-copy="progress"></span></span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="page" id="main" tabindex="-1">
     <section class="hero" aria-labelledby="case-title">
       <div class="hero-copy">
-        <p class="case-label"><span aria-hidden="true">✦</span> 案件 01 <span class="small-dot" aria-hidden="true"></span> 星光博物馆</p>
-        <h1 id="case-title">消失的<br><span>月亮徽章</span></h1>
-        <p class="intro">夜间展览马上就要开始了，展柜里的月亮徽章却不见了。刚才，只有三位小志愿者进过展厅。<strong>谁拿走了徽章？它现在在哪儿？</strong></p>
-        <div class="hero-actions">
-          <a class="button primary" href="#scene">开始调查 <span aria-hidden="true">→</span></a>
-          <span class="duration">约 10 分钟 · 8 岁以上</span>
+        <p class="case-label"><span aria-hidden="true">✦</span> <span data-copy="caseLabel"></span> <span class="small-dot" aria-hidden="true"></span> <span data-copy="museum"></span></p>
+        <h1 id="case-title"><span data-copy="titleStart"></span><br><span data-copy="titleEnd"></span></h1>
+        <p class="intro"><span data-copy="intro"></span> <strong data-copy="questions"></strong></p>
+        <div class="hero-actions" data-player>
+          <a class="button primary" href="#scene"><span data-copy="start"></span> <span aria-hidden="true">→</span></a>
+          <button type="button" class="button outline audio-button" data-audio="briefing"><span aria-hidden="true">♪</span><span data-copy="listen"></span></button>
+          <p class="audio-status" data-audio-status role="status"></p>
         </div>
+        <p class="duration" data-copy="duration"></p>
       </div>
       <div class="hero-art">
-        <img src="./assets/moon-museum.webp" width="1248" height="832" alt="暮色里的星光博物馆，望远镜对着弯月，展柜里的圆垫空空的。"
-            fetchpriority="high">
+        <img src="./assets/moon-museum.webp" width="1248" height="832" alt="" data-alt="art" fetchpriority="high">
       </div>
     </section>
 
-    <noscript><p class="notice">请开启浏览器的 JavaScript 功能，才能查看线索和提交推理。</p></noscript>
+    <noscript><p class="notice">Turn on JavaScript to open clues and solve the case. 请开启浏览器的 JavaScript 功能继续探案。</p></noscript>
 
     <section class="case-section" id="scene" aria-labelledby="scene-heading">
       <div class="section-heading">
         <div class="section-sign orange" aria-hidden="true"><span class="magnifier"></span></div>
-        <div><h2 id="scene-heading">调查现场</h2><p>点一点地图上的标记，把发现记进线索本。</p></div>
-        <button class="button outline hint-trigger" type="button" id="hint-button"><span aria-hidden="true">✧</span> 要个提示</button>
+        <div><h2 id="scene-heading" data-copy="sceneHeading"></h2><p data-copy="sceneHelp"></p></div>
+        <button class="button outline hint-trigger" type="button" id="hint-button"><span aria-hidden="true">✧</span> <span data-copy="hintButton"></span></button>
       </div>
       <div class="investigation">
         <div class="map-panel">
-          <div class="map-title"><span>场馆平面图</span><span aria-hidden="true">✦</span></div>
+          <div class="map-title"><span data-copy="map"></span><span aria-hidden="true">✦</span></div>
           <div class="map-grid">
             <div class="room exhibit">
-              <span class="room-symbol" aria-hidden="true">☾</span><span class="room-name">展厅</span>
-              <button class="marker" data-open="drip" type="button" aria-label="线索 1，空展台">1</button>
+              <span class="room-symbol" aria-hidden="true">☾</span><span class="room-name" data-room="exhibit"></span>
+              <button class="marker" data-open="drip" type="button">1</button>
             </div>
             <div class="room theater">
-              <span class="room-symbol" aria-hidden="true">▷</span><span class="room-name">放映室</span>
+              <span class="room-symbol" aria-hidden="true">▷</span><span class="room-name" data-room="theater"></span>
             </div>
             <div class="hall">
-              <span>走廊</span><span class="hall-path" aria-hidden="true"></span>
-              <button class="marker" data-open="tracks" type="button" aria-label="线索 2，走廊的脚印">2</button>
+              <span data-room="hall"></span><span class="hall-path" aria-hidden="true"></span>
+              <button class="marker" data-open="tracks" type="button">2</button>
             </div>
             <div class="room storage">
-              <span class="room-symbol" aria-hidden="true">▤</span><span class="room-name">储物间</span>
+              <span class="room-symbol" aria-hidden="true">▤</span><span class="room-name" data-room="storage"></span>
             </div>
             <div class="room desk">
-              <span class="room-symbol" aria-hidden="true">▱</span><span class="room-name">服务台</span>
-              <button class="marker" data-open="register" type="button" aria-label="线索 3，雨靴登记表">3</button>
+              <span class="room-symbol" aria-hidden="true">▱</span><span class="room-name" data-room="desk"></span>
+              <button class="marker" data-open="register" type="button">3</button>
             </div>
           </div>
         </div>
         <aside class="notebook" aria-labelledby="notebook-heading">
-          <h3 id="notebook-heading">线索本</h3>
-          <p>随时回来翻一翻。</p>
+          <h3 id="notebook-heading" data-copy="notebook"></h3>
+          <p data-copy="notebookHelp"></p>
           <div id="clue-list" class="clue-list"></div>
         </aside>
       </div>
@@ -87,7 +94,7 @@
     <section class="case-section" id="witnesses" aria-labelledby="witnesses-heading">
       <div class="section-heading">
         <div class="section-sign mint" aria-hidden="true"><span class="speech-mark">···</span></div>
-        <div><h2 id="witnesses-heading">翻看证词</h2><p>听听三个人在徽章消失前看到了什么。</p></div>
+        <div><h2 id="witnesses-heading" data-copy="witnessHeading"></h2><p data-copy="witnessHelp"></p></div>
       </div>
       <div id="witness-list" class="witness-list"></div>
     </section>
@@ -95,55 +102,62 @@
     <section class="case-section report" id="report" aria-labelledby="report-heading">
       <div class="section-heading">
         <div class="section-sign yellow" aria-hidden="true">✓</div>
-        <div><h2 id="report-heading">提交推理</h2><p>选出你的结论，再用两条线索说出理由。</p></div>
+        <div><h2 id="report-heading" data-copy="reportHeading"></h2><p data-copy="reportHelp"></p></div>
       </div>
       <form id="report-form">
         <div class="report-questions">
           <fieldset>
-            <legend>谁搬走了徽章？</legend>
+            <legend data-copy="personQuestion"></legend>
             <div class="options" id="people-options"></div>
           </fieldset>
           <fieldset>
-            <legend>徽章被搬到了哪里？</legend>
+            <legend data-copy="placeQuestion"></legend>
             <div class="options" id="place-options"></div>
           </fieldset>
         </div>
         <fieldset>
-          <legend>哪两条线索能帮你找出是谁搬的？</legend>
-          <p class="evidence-help" id="evidence-help">先打开线索，读完后就能在这里选它。</p>
+          <legend data-copy="evidenceQuestion"></legend>
+          <p class="evidence-help" id="evidence-help" data-copy="evidenceHelp"></p>
           <div class="options" id="evidence-options" aria-describedby="evidence-help"></div>
         </fieldset>
         <div class="report-actions">
-          <button type="submit" class="button primary">检查推理 <span aria-hidden="true">→</span></button>
+          <button type="submit" class="button primary"><span data-copy="check"></span> <span aria-hidden="true">→</span></button>
           <p id="feedback" role="status" aria-live="polite"></p>
         </div>
       </form>
       <div id="solution" class="solution" hidden>
         <span class="solution-star" aria-hidden="true">★</span>
-        <div>
-          <h3 tabindex="-1">破案啦！</h3>
-          <p>小雨把徽章搬到了储物间。她穿的星星雨靴在地上留下了脚印，脚印从展台一直通到储物间。</p>
-          <p>大家打开储物柜，徽章果然躺在一块干毛巾上。原来展台上方漏雨，小雨怕徽章被淋湿，先把它搬到了干燥的地方。</p>
-          <button class="button outline" type="button" id="restart">重新探案</button>
+        <div data-player>
+          <h3 tabindex="-1" data-copy="solved"></h3>
+          <div id="solution-text"></div>
+          <div class="solution-actions">
+            <button class="button outline audio-button" type="button" data-audio="solution"><span aria-hidden="true">♪</span><span data-copy="listen"></span></button>
+            <button class="button outline" type="button" id="restart" data-copy="restart"></button>
+          </div>
+          <p class="audio-status" data-audio-status role="status"></p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="page-footer">
-    <a href="#main">回到案件开头 ↑</a>
-    <a href="https://github.com/s3341458/little-detective-club">开源代码 <span aria-hidden="true">↗</span></a>
+    <a href="#main"><span data-copy="back"></span> <span aria-hidden="true">↑</span></a>
+    <a href="https://github.com/s3341458/little-detective-club"><span data-copy="source"></span> <span aria-hidden="true">↗</span></a>
   </footer>
 
   <dialog class="case-dialog" id="detail-dialog" aria-labelledby="detail-heading" aria-describedby="detail-text">
     <div class="dialog-top">
       <span id="detail-label" class="case-label"></span>
-      <form method="dialog"><button type="submit" class="close" aria-label="关上" autofocus>×</button></form>
+      <form method="dialog"><button type="submit" class="close" data-label="close" autofocus>×</button></form>
     </div>
     <h2 id="detail-heading"></h2>
     <div id="detail-visual"></div>
     <p id="detail-text"></p>
-    <form method="dialog" class="dialog-actions"><button type="submit" class="button primary" id="detail-done">继续调查</button></form>
+    <div class="dialog-actions" data-player>
+      <button class="button outline audio-button" type="button" id="detail-audio" data-audio><span aria-hidden="true">♪</span><span data-copy="listen"></span></button>
+      <form method="dialog"><button type="submit" class="button primary" id="detail-done" data-copy="continue"></button></form>
+      <p class="audio-status" data-audio-status role="status"></p>
+    </div>
   </dialog>
 </body>
 </html>
